@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dheemant Kalia — Developer Portfolio</title>
+  <meta name="description" content="Dheemant Kalia — Computer Engineering student at Thapar building privacy-first, on-device AI. Projects, skills, hackathon wins and experience.">
+  <meta name="theme-color" content="#0c0a12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dheemant Kalia — Developer Portfolio">
+  <meta property="og:description" content="Level 20 Computer Engineer. Builds privacy-first AI. SIH 2026 internal round winner, Makeathon 8.0 3rd place.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Dheemant Kalia — home">
+        <img id="brand-sprite" alt="" width="20" height="30">
+        <span>Dheemant</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      <nav id="nav-links" class="nav-links" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#activity">Activity</a>
+        <a href="#trophies">Trophies</a>
+        <a href="#quest-log">Quest Log</a>
+        <a href="#beyond">Beyond</a>
+      </nav>
+      <div class="nav-right">
+        <span class="xp-chip" title="Reading progress — scroll to earn XP"><span class="xp-chip-label">XP</span><span class="xp-chip-bar"><i id="xp-fill"></i></span><span id="xp-num">0</span></span>
+        <a class="btn btn-primary btn-sm" id="nav-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="press-start" aria-hidden="true"><span class="blink">▶</span> PLAYER 1 READY</p>
+          <h1 id="hero-title" class="hero-title"></h1>
+          <p class="hero-role"><span class="badge-lv">LV <b id="hero-lv">20</b></span> <span id="hero-class"></span></p>
+          <p class="hero-sub" id="hero-sub"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">View my projects</a>
+            <a class="btn btn-ghost" id="hero-resume" href="assets/resume.pdf" download>Download resume</a>
+          </div>
+        </div>
+        <aside class="char-card" aria-label="Player stats">
+          <div class="win-bar"><span>CHARACTER.SAV</span><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="char-scene" id="char-scene" role="img" aria-label="Pixel-art avatar of Dheemant standing next to a treasure chest"></div>
+          <div class="char-stats">
+            <div class="hud-row"><span class="hud-k">CLASS</span><span class="hud-v" id="hud-class"></span></div>
+            <div class="hud-row"><span class="hud-k">QUEST</span><span class="hud-v" id="hud-quest"></span></div>
+            <div class="hud-row"><span class="hud-k">XP</span>
+              <span class="hud-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="hud-xp" aria-label="Experience points"><i></i></span>
+              <span class="hud-v mono" id="hud-xp-text"></span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ START HERE ============ -->
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <h2 id="start-title" class="section-title">Player 01</h2>
+        <p class="section-lead" id="start-lead"></p>
+        <div class="start-grid">
+          <article class="card player-card" id="player-card"></article>
+          <div class="path-list" id="path-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <h2 id="projects-title" class="section-title">Quests completed</h2>
+        <p class="section-lead">Projects I've shipped. Difficulty shows how complex the build was, not how hard it was for me.</p>
+        <div class="filters" role="toolbar" aria-label="Filter projects" id="project-filters"></div>
+        <div class="card-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title" class="section-title">Inventory &amp; skill tree</h2>
+        <p class="section-lead">The gear I actually use, and how it branches out.</p>
+        <div class="skills-grid">
+          <div class="card">
+            <p class="label">Inventory</p>
+            <h3 class="card-title">Equipped tech</h3>
+            <ul class="inventory" id="inventory"></ul>
+            <p class="item-info" id="item-info" aria-live="polite">Hover or tap an item to inspect it.</p>
+            <p class="label sub">Core CS</p>
+            <ul class="pills" id="core-cs"></ul>
+          </div>
+        </div>
+        <div class="tree-grid" id="skill-tree"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIVITY ============ -->
+    <section class="section" id="activity" aria-labelledby="activity-title">
+      <div class="wrap">
+        <h2 id="activity-title" class="section-title">Daily grind</h2>
+        <p class="section-lead">Live from GitHub and LeetCode — every square is a day of the last year.</p>
+        <div class="activity-grid">
+          <article class="card heat-card gh" id="gh-card" aria-busy="true"></article>
+          <article class="card heat-card lc" id="lc-card" aria-busy="true"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TROPHIES ============ -->
+    <section class="section" id="trophies" aria-labelledby="trophies-title">
+      <div class="wrap">
+        <h2 id="trophies-title" class="section-title">Trophy case</h2>
+        <p class="section-lead">Achievements unlocked so far.</p>
+        <div class="trophy-grid" id="trophy-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ QUEST LOG ============ -->
+    <section class="section" id="quest-log" aria-labelledby="quest-title">
+      <div class="wrap">
+        <h2 id="quest-title" class="section-title">Quest log</h2>
+        <p class="section-lead">Where I've been, and what I'm working towards.</p>
+        <div class="quest-grid">
+          <div class="card main-quest" id="main-quest"></div>
+          <div class="timeline-col">
+            <h3 class="col-title">Guilds &amp; roles</h3>
+            <ol class="timeline" id="experience"></ol>
+            <h3 class="col-title">Education</h3>
+            <ol class="timeline" id="education"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEYOND CODE ============ -->
+    <section class="section" id="beyond" aria-labelledby="beyond-title">
+      <div class="wrap">
+        <h2 id="beyond-title" class="section-title">Side quests</h2>
+        <p class="section-lead">The person behind the code.</p>
+        <div class="beyond-grid">
+          <div class="card">
+            <p class="label">Library</p>
+            <h3 class="card-title">On my shelf</h3>
+            <div class="shelf" id="shelf"></div>
+            <div class="book-note" id="book-note" aria-live="polite"><p class="muted">Pick a book.</p></div>
+          </div>
+          <div class="hobby-grid" id="hobbies"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="cta" id="contact" aria-labelledby="contact-title">
+      <div class="cta-inner">
+        <p class="label gold">Final area</p>
+        <h2 id="contact-title" class="cta-title">Ready for the next quest?</h2>
+        <p class="cta-sub" id="cta-sub"></p>
+        <div class="hero-cta" id="cta-links"></div>
+        <p class="cta-email" id="cta-email"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> Dheemant Kalia · Pixel art drawn in code.</p>
+      <p class="footer-hint"><button class="link-btn" id="open-terminal" type="button"><kbd>`</kbd> open terminal</button> · psst, try the Konami code</p>
+    </div>
+  </footer>
+
+  <!-- ============ DIALOGS ============ -->
+  <dialog id="project-modal" class="modal" aria-labelledby="pm-title">
+    <div class="modal-body" id="pm-body"></div>
+  </dialog>
+
+  <dialog id="terminal" class="modal terminal-modal" aria-label="Terminal">
+    <div class="term-head"><span>guest@dheemant: ~</span><button class="icon-btn" data-close type="button" aria-label="Close terminal">✕</button></div>
+    <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+    <form class="term-line" id="term-form" autocomplete="off">
+      <label for="term-in">guest@dheemant:~$</label>
+      <input id="term-in" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <noscript>
+    <div class="wrap noscript">
+      <h1>Dheemant Kalia</h1>
+      <p>Computer Engineering student at Thapar Institute of Engineering and Technology. Builder of Astra (SIH 2026 internal round winner) and NeuroLearn (Makeathon 8.0, 3rd place).</p>
+      <p><a href="assets/resume.pdf">Resume (PDF)</a></p>
+    </div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/pixels.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
